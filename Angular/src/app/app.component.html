@@ -15,50 +15,53 @@
     (onToolbarPreparing)="onToolbarPreparing($event)"
     (onDataErrorOccurred)="onDataErrorOccurred($event)"
   >
-    <dxo-editing
+    <dxo-tree-list-editing
       mode="row"
       [allowUpdating]="true"
       [allowDeleting]="true"
       [allowAdding]="true"
       [useIcons]="true"
     >
-    </dxo-editing>
-    <dxo-row-dragging
+    </dxo-tree-list-editing>
+    <dxo-tree-list-row-dragging
       [allowDropInsideItem]="true"
       [showDragIcons]="false"
       [onDragChange]="onDragChange"
       [onReorder]="onReorder"
       [onDragMove]="onDragMove"
     >
-    </dxo-row-dragging>
-    <dxi-column dataField="name" cellTemplate="cellTemplate"></dxi-column>
-    <dxi-column
+    </dxo-tree-list-row-dragging>
+    <dxi-tree-list-column
+      dataField="name"
+      cellTemplate="cellTemplate"
+    ></dxi-tree-list-column>
+    <dxi-tree-list-column
       dataField="size"
       [width]="100"
       [customizeText]="customizeSizeText"
-    ></dxi-column>
-    <dxi-column
+    ></dxi-tree-list-column>
+    <dxi-tree-list-column
       dataField="dateModified"
       dataType="date"
       [width]="150"
-    ></dxi-column>
-    <dxi-column type="buttons">
-      <dxi-button
+    ></dxi-tree-list-column>
+    <dxi-tree-list-column type="buttons">
+      <dxi-tree-list-button
         name="add"
         icon="newfolder"
         hint="Create directory"
-      ></dxi-button>
-      <dxi-button name="edit" hint="Rename"></dxi-button>
-      <dxi-button name="delete"></dxi-button>
-      <dxi-button
+      ></dxi-tree-list-button>
+      <dxi-tree-list-button name="edit" hint="Rename"></dxi-tree-list-button>
+      <dxi-tree-list-button name="delete"></dxi-tree-list-button>
+      <dxi-tree-list-button
         name="download"
         icon="download"
         hint="Download"
         [visible]="isDownloadButtonVisible"
         [onClick]="onDownloadButtonClick"
       >
-      </dxi-button>
-    </dxi-column>
+      </dxi-tree-list-button>
+    </dxi-tree-list-column>
 
     <div *dxTemplate="let options of 'cellTemplate'">
       <i
